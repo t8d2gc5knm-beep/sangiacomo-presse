@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { nav } from '../../data/site';
+import colloCignoImg from '../../assets/collo-cigno/main.jpg';
+import doppioMontanteImg from '../../assets/doppio-montante/dm-01.jpg';
+import impiantiImg from '../../assets/impianti/impianti-01.jpg';
+import magazzinoImg from '../../assets/magazzino/t75-dm.jpg';
+
+const href = {
+  goose: nav.products[0].href,
+  doubleUpright: nav.products[1].href,
+  plants: nav.products[2].href,
+  warehouse: nav.products[3].href,
+};
+---
+<section class="section" id="gamma">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow">La gamma</span>
+      <h2>Una pressa per ogni <span class="red">esigenza produttiva</span></h2>
+      <p>Da 10 a 500 tonnellate. Soluzioni standard e personalizzate, con produzione totalmente interna.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Collo di cigno -->
+      <a class="card card-lg has-photo" href={href.goose}>
+        <div class="card-bg" aria-hidden="true">
+          <Image class="card-photo" src={colloCignoImg} alt="" width={760} loading="lazy" />
+        </div>
+        <div class="ico"><Icon name="goose-neck" /></div>
+        <h3>Presse a collo di cigno</h3>
+        <p>Alla volata (10–75 Ton) e a ritardo (50–450 Ton). Adatte a tranciatura, stampaggio, piegatura e imbutitura della lamiera. <strong style="color:var(--color-steel)">L'affidabilità è blu.</strong></p>
+        <div class="spec-tags">
+          <em>10–450 Ton</em><em>6 / 8 guide mazza</em><em>alberi forgiati</em><em>inclinazione fino a 50°</em>
+        </div>
+        <span class="more">Scopri la gamma <Icon name="arrow-right" /></span>
+      </a>
+
+      <!-- Doppio montante (steel accent) -->
+      <a class="card card-wide has-photo" href={href.doubleUpright}>
+        <div class="card-bg" aria-hidden="true">
+          <Image class="card-photo" src={doppioMontanteImg} alt="" width={760} loading="lazy" />
+        </div>
+        <div class="ico steel"><Icon name="double-upright" /></div>
+        <h3>Presse a doppio montante</h3>
+        <p>Da 50 a 500 Ton. Servo a singola biella, Link Lever a doppia biella, doppio ritardo e alta velocità fino a 400 colpi/min.</p>
+        <span class="more">Scopri la gamma <Icon name="arrow-right" /></span>
+      </a>
+
+      <!-- Impianti -->
+      <a class="card has-photo" href={href.plants}>
+        <div class="card-bg" aria-hidden="true">
+          <Image class="card-photo" src={impiantiImg} alt="" width={560} loading="lazy" />
+        </div>
+        <div class="ico"><Icon name="plant" /></div>
+        <h3 class="sm">Impianti completi</h3>
+        <p>Linee di stampaggio chiavi in mano: presse, stampi, asservimenti e automazioni.</p>
+      </a>
+
+      <!-- Magazzino -->
+      <a class="card has-photo" href={href.warehouse}>
+        <div class="card-bg" aria-hidden="true">
+          <Image class="card-photo" src={magazzinoImg} alt="" width={560} loading="lazy" />
+        </div>
+        <div class="ico"><Icon name="warehouse" /></div>
+        <h3 class="sm">Presse a magazzino</h3>
+        <p>Macchine a collo di cigno e doppio montante pronte e disponibili alla consegna.</p>
+      </a>
+    </div>
+  </div>
+</section>

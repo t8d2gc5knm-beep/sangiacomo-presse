@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import CrossSell from '../components/product/CrossSell.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import Gallery from '../components/product/Gallery.astro';
+import { toGallery } from '../utils/gallery';
+
+const impiantiImgs = toGallery(
+  import.meta.glob('../assets/impianti/*.jpg', { eager: true, import: 'default' }),
+  'Impianto completo di stampaggio Sangiacomo —'
+);
+---
+<BaseLayout
+  title="Impianti completi: linee di stampaggio chiavi in mano | Sangiacomo Presse"
+  description="Sangiacomo progetta e sviluppa impianti completi chiavi in mano per la deformazione e lo stampaggio della lamiera: presse, stampi, linee d'alimentazione e sistemi di evacuazione."
+  path="/impianti-completi-stampaggio"
+>
+  <PageHero
+    eyebrow="Impianti completi"
+    title='Linee di stampaggio <span class="red">chiavi in mano</span>'
+  />
+
+  <section class="section" style="padding-top:30px">
+    <div class="container">
+      <div class="prose">
+        <h3 class="claim">Soluzioni personalizzate</h3>
+        <p>SANGIACOMO è in grado di progettare e sviluppare su specifica richiesta impianti completi chiavi in mano per la deformazione e lo stampaggio della lamiera con presse, stampi, linee d’alimentazione e sistemi di evacuazione dei pezzi prodotti.</p>
+        <p>In base alle esigenze del cliente, la ricerca porta a soluzioni tecnologiche diversificate che garantiscono elevate integrazione ed automatizzazione del processo, assicurando qualità e affidabilità di produzione. Soluzioni personalizzate e assistenza post-vendita rendono SANGIACOMO il partner perfetto per soddisfare tutte le vostre necessità produttive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="s-head" style="text-align:left;margin-left:0">
+        <span class="eyebrow">Galleria</span>
+        <h2>Impianti <span class="red">realizzati</span></h2>
+      </div>
+      <Gallery images={impiantiImgs} />
+    </div>
+  </section>
+
+  <CrossSell exclude="/impianti-completi-stampaggio" />
+  <CtaBand />
+</BaseLayout>

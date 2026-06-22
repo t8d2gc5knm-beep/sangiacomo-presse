@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { Image } from 'astro:assets';
+import { news } from '../../data/news';
+import { newsImages } from '../../utils/newsImages';
+---
+<BaseLayout
+  title="News — Le novità dal mondo Sangiacomo Presse"
+  description="Scopri tutte le novità dal mondo Sangiacomo Presse: innovazione, progetti e sviluppi dell'azienda veneta specializzata in presse meccaniche eccentriche."
+  path="/allnews"
+>
+  <PageHero
+    eyebrow="News"
+    title='Scopri tutte le novità dal mondo <span class="red">Sangiacomo Presse</span>'
+  />
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="news-grid">
+        {news.map((a) => (
+          <a class="news-card" href={`/${a.slug}`}>
+            {a.imageStem && newsImages[a.imageStem] && (
+              <div class="news-cover">
+                <Image src={newsImages[a.imageStem]} alt={a.imageAlt ?? a.title} width={720} loading="lazy" />
+              </div>
+            )}
+            <div class="body">
+              <h3>{a.title}</h3>
+              <p>{a.excerpt}</p>
+              <span class="more">Leggi l'articolo <Icon name="arrow-right" /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

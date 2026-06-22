@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { company } from '../data/site';
+---
+<BaseLayout
+  title="Privacy & Cookie | Sangiacomo Presse"
+  description="Informativa sulla privacy e sull'uso dei cookie del sito Sangiacomo Presse S.p.A."
+  path="/privacy"
+>
+  <PageHero
+    eyebrow="Note legali"
+    title='Privacy & <span class="red">Cookie</span>'
+    intro="Informativa sul trattamento dei dati personali e sull'uso dei cookie."
+  />
+
+  <section class="section" style="padding-top:30px">
+    <div class="container">
+      <div class="prose">
+        <h3>Titolare del trattamento</h3>
+        <p>{company.legalNameUpper} — {company.address.street}, {company.address.city}, {company.address.country}. P.IVA {company.vat}. Email: <a href={`mailto:${company.email.info}`}>{company.email.info}</a> — PEC: {company.email.pec}.</p>
+
+        <h3>Dati raccolti</h3>
+        <p>Il sito raccoglie i dati personali forniti volontariamente dall'utente tramite i form di contatto, richiesta catalogo e candidatura (nome, cognome, recapiti, azienda, curriculum) al solo scopo di rispondere alle richieste e gestire i processi di selezione.</p>
+
+        <h3>Finalità e base giuridica</h3>
+        <p>I dati sono trattati per dare seguito alle richieste dell'interessato e per gli adempimenti connessi, sulla base del consenso e dell'esecuzione di misure precontrattuali. Non vengono ceduti a terzi per finalità di marketing.</p>
+
+        <h3>Cookie</h3>
+        <p>Il sito utilizza cookie tecnici necessari al funzionamento. Eventuali cookie di analisi o di terze parti vengono attivati solo previo consenso dell'utente.</p>
+
+        <h3>Diritti dell'interessato</h3>
+        <p>L'interessato può in ogni momento esercitare i diritti previsti dagli artt. 15-22 del Regolamento UE 2016/679 (accesso, rettifica, cancellazione, limitazione, opposizione, portabilità) scrivendo a <a href={`mailto:${company.email.info}`}>{company.email.info}</a>.</p>
+
+        <p class="form-note">Documento informativo di sintesi. La versione integrale dell'Informativa Privacy e Cookie sarà pubblicata a breve.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

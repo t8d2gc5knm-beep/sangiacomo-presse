@@ -1,0 +1,28 @@
+---
+// Numeri chiave in riquadri (card) su fondo scuro — coerente col linguaggio del sito.
+// "65+" come da decisione brand. Numeri in rosso = uso accento/large (consentito).
+interface Stat { n: string; l: string }
+interface Props {
+  stats?: Stat[];
+  id?: string;
+}
+const defaultStats: Stat[] = [
+  { n: '65+', l: 'Anni di esperienza' },
+  { n: '17.000', l: 'Presse prodotte' },
+  { n: '52', l: 'Modelli standard' },
+  { n: '100%', l: 'Produzione interna' },
+];
+const { stats = defaultStats, id } = Astro.props;
+---
+<section class="statband" id={id}>
+  <div class="container">
+    <div class="statgrid" data-count={stats.length}>
+      {stats.map((s) => (
+        <div class="stat-card">
+          <div class="n">{s.n}</div>
+          <div class="l">{s.l}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

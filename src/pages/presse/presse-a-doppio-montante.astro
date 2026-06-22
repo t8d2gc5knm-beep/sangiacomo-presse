@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import CrossSell from '../../components/product/CrossSell.astro';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import Gallery from '../../components/product/Gallery.astro';
+import { toGallery } from '../../utils/gallery';
+
+const dmImgs = toGallery(
+  import.meta.glob('../../assets/doppio-montante/*.jpg', { eager: true, import: 'default' }),
+  'Pressa a doppio montante Sangiacomo — vista'
+);
+
+// NB: nell'originale questa pagina era erroneamente in noindex,nofollow → qui indicizzabile.
+const blocks = [
+  { title: 'Da 50 a 500 tonnellate', text: 'Sangiacomo propone una vasta gamma di presse a doppio montante, con singola e doppia biella, disponibili con diversi cinematismi. Il telaio monolitico e la mazza guidata durante tutta la corsa assicurano una deformazione perfettamente parallela, riducendo significativamente l’usura degli stampi e assicurando una produzione efficiente e qualitativa.' },
+  { title: 'Presse servo a doppio montante con singola biella', text: 'Alimentate da servomotori ad alta coppia con un sistema avanzato di controllo del movimento, le presse servo Sangiacomo offrono prestazioni eccezionali. Dall’imbutitura alle operazioni di stampaggio più complesse, queste macchine offrono massima flessibilità grazie a curve di movimento e profili di velocità completamente personalizzabili. Questa tecnologia assicura precisione, costanza e stabilità di processo senza pari, consentendo una qualità superiore dei pezzi e definendo nuovi standard nello stampaggio dei metalli.' },
+  { title: 'Presse doppio montante Link Lever a doppia biella', text: 'Grazie a un avanzato sistema di cinematismo a leve, le presse Link Lever Sangiacomo riducono la velocità d’impatto sul materiale e mantengono un movimento costante e regolare durante tutta la fase di lavoro. Il risultato è un processo di formatura più fluido, con minore usura degli stampi e riduzione del rumore, per un’efficienza produttiva ottimale e componenti di assoluta qualità.' },
+  { title: 'Presse a doppio ritardo', text: 'Grazie a un innovativo sistema di ingranaggi eccentrici a rotazione contrapposta, le presse a doppio ritardo Sangiacomo ottengono una doppia riduzione di velocità combinata con corse molto lunghe. Questa soluzione esclusiva garantisce un’elevata energia di formatura a velocità nominali molto basse, rendendole la soluzione ideale per applicazioni di imbutitura profonde e complesse.' },
+  { title: 'Presse ad alta velocità', text: 'Le nuove presse Sangiacomo a doppio montante alla volata con albero unico trasversale, a singola o doppia biella, sono progettate per prestazioni fino a 400 colpi al minuto, per incrementare la capacità produttiva. La mazza completamente guidata e le particolari soluzioni costruttive assicurano precisione, uniformità e risultati di stampaggio impeccabili, alla massima efficienza economica.' },
+];
+---
+<BaseLayout
+  title="Presse a doppio montante | Sangiacomo Presse"
+  description="Presse meccaniche a doppio montante da 50 a 500 tonnellate: servo a singola biella, Link Lever a doppia biella, doppio ritardo e alta velocità fino a 400 colpi/min."
+  path="/presse/presse-a-doppio-montante"
+>
+  <PageHero
+    eyebrow="Presse a doppio montante"
+    title='Presse a <span class="red">doppio montante</span>'
+    intro="Telaio monolitico e mazza guidata per tutta la corsa: deformazione perfettamente parallela, minore usura degli stampi e produzione efficiente e qualitativa."
+  />
+
+  <section class="section" style="padding-top:30px">
+    <div class="container">
+      <div class="vblocks">
+        {blocks.map((b) => (
+          <article class="vblock">
+            <h3>{b.title}</h3>
+            <p>{b.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="s-head" style="text-align:left;margin-left:0">
+        <span class="eyebrow">Galleria</span>
+        <h2>Tecnologia <span class="red">doppio montante</span></h2>
+      </div>
+      <Gallery images={dmImgs} />
+    </div>
+  </section>
+
+  <CrossSell exclude="/presse/presse-a-doppio-montante" />
+  <CtaBand />
+</BaseLayout>

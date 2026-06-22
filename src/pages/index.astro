@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Preloader from '../components/layout/Preloader.astro';
+import Hero from '../components/sections/Hero.astro';
+import Lavorazioni from '../components/sections/Lavorazioni.astro';
+import BentoGamma from '../components/sections/BentoGamma.astro';
+import VideoShowcase from '../components/sections/VideoShowcase.astro';
+import StatBand from '../components/sections/StatBand.astro';
+import QualityGrid from '../components/sections/QualityGrid.astro';
+import FairsList from '../components/sections/FairsList.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+---
+<BaseLayout
+  title="Sangiacomo Presse — Presse meccaniche eccentriche | Tecnologia italiana"
+  description="Da oltre 65 anni progettiamo e produciamo presse meccaniche eccentriche a collo di cigno e a doppio montante, standard e personalizzate. 17.000 macchine, produzione 100% interna, assistenza nel mondo."
+  path="/"
+>
+  <Preloader />
+  <Hero />
+  <Lavorazioni />
+  <BentoGamma />
+  <VideoShowcase />
+  <StatBand />
+  <QualityGrid />
+  <FairsList />
+  <CtaBand />
+</BaseLayout>

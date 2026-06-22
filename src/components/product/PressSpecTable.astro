@@ -1,0 +1,42 @@
+---
+import type { PressSpec } from '../../data/presses';
+interface Props {
+  title: string;
+  rows: PressSpec[];
+}
+const { title, rows } = Astro.props;
+---
+<div>
+  <h3 class="spec-title">{title}</h3>
+  <div class="spec-wrap">
+    <table class="spec">
+      <thead>
+        <tr>
+          <th scope="col">Modello</th>
+          <th scope="col">Potenza KN</th>
+          <th scope="col">Vel. nom. colpi/min</th>
+          <th scope="col">Vel. var. colpi/min</th>
+          <th scope="col">Corsa mm</th>
+          <th scope="col">Dist. piano-mazza mm</th>
+          <th scope="col">Piano lavoro mm</th>
+          <th scope="col">Piano mazza mm</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td class="model">{r.model}</td>
+            <td>{r.powerKN}</td>
+            <td>{r.nominalSpeed}</td>
+            <td>{r.variableSpeed}</td>
+            <td>{r.strokeMM}</td>
+            <td>{r.plateRamMM}</td>
+            <td>{r.workTableMM}</td>
+            <td>{r.ramTableMM}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="spec-note">* Misurata al PMS con corsa massima e regolazione mazza in alto. Altre caratteristiche tecniche disponibili su richiesta.</p>
+</div>

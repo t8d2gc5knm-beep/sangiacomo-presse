@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow?: string;
+  /** parti del titolo: stringa semplice o {text, red} per accenti */
+  title: string;
+  intro?: string;
+}
+const { eyebrow, title, intro } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 set:html={title} />
+    {intro && <p class="intro">{intro}</p>}
+    <slot name="extra" />
+  </div>
+</section>

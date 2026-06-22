@@ -1,0 +1,23 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;     // può contenere markup (es. <span class="red">)
+  lead?: string;
+  center?: boolean;
+  class?: string;
+}
+const { id, eyebrow, title, lead, center = false, class: className = '' } = Astro.props;
+---
+<section class={`section ${className}`} id={id}>
+  <div class="container">
+    {(eyebrow || title || lead) && (
+      <div class="s-head" style={center ? '' : 'text-align:left;margin-left:0;'}>
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        {title && <h2 set:html={title} />}
+        {lead && <p>{lead}</p>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

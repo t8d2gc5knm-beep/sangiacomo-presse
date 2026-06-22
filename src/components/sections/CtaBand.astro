@@ -1,0 +1,16 @@
+---
+import Icon from '../ui/Icon.astro';
+import { company } from '../../data/site';
+
+const telHref = 'tel:' + company.phone.main.replace(/\s+/g, '');
+---
+<section class="cta-band" id="cta">
+  <h2>Pronto a ottimizzare la <span class="red">tua produzione?</span></h2>
+  <p>Parla con i nostri tecnici: troviamo insieme la pressa giusta per la tua applicazione di stampaggio.</p>
+  <div class="row">
+    <a class="btn btn-solid" href="/richiedi-informazioni-sangiacomo-presse">
+      Richiedi informazioni <Icon name="arrow-right" />
+    </a>
+    <a class="phone" href={telHref}><Icon name="phone" /> {company.phone.main}</a>
+  </div>
+</section>

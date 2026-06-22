@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { company } from '../data/site';
+---
+<BaseLayout
+  title="Contatti — Richiedi informazioni | Sangiacomo Presse"
+  description="Contatta Sangiacomo Presse S.p.A. a Vittorio Veneto (TV): indirizzo, email, telefono e service. Compila il form per ricevere informazioni su presse e impianti."
+  path="/richiedi-informazioni-sangiacomo-presse"
+>
+  <PageHero
+    eyebrow="Contatti"
+    title='Parla con i nostri <span class="red">tecnici</span>'
+    intro="Per qualsiasi richiesta compila il form oppure scrivi a info@sangiacomopresse.it. Ti risponderemo il prima possibile."
+  />
+
+  <section class="section" style="padding-top:30px">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><strong style="color:#fff;font-size:1.05rem">{company.legalNameUpper}</strong></p>
+          <h3>Sede</h3>
+          <p>
+            {company.address.street}<br />{company.address.city}<br />{company.address.country}<br />
+            P.IVA {company.vat}<br />
+            <a href={company.address.mapsUrl} target="_blank" rel="noopener">Apri su Google Maps →</a>
+          </p>
+          <h3>Email</h3>
+          <p>
+            <a href={`mailto:${company.email.info}`}>{company.email.info}</a><br />
+            <a href={`mailto:${company.email.export}`}>{company.email.export}</a><br />
+            <span class="mono">PEC: {company.email.pec}</span>
+          </p>
+          <h3>Telefono</h3>
+          <p class="mono">
+            {company.phone.main}<br />
+            {company.phone.secondary}
+          </p>
+          <h3>Service</h3>
+          <p class="mono">
+            {company.phone.service}<br />
+            <a href={`mailto:${company.email.service}`}>{company.email.service}</a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="spec-title" style="font-size:1.5rem;margin-bottom:20px">Invia un messaggio</h2>
+          <form class="form two js-form" novalidate>
+            <div class="field"><label for="nome">Nome <span class="req">*</span></label><input id="nome" name="nome" required autocomplete="given-name" /></div>
+            <div class="field"><label for="cognome">Cognome <span class="req">*</span></label><input id="cognome" name="cognome" required autocomplete="family-name" /></div>
+            <div class="field"><label for="azienda">Azienda <span class="req">*</span></label><input id="azienda" name="azienda" required autocomplete="organization" /></div>
+            <div class="field"><label for="cap">CAP <span class="req">*</span></label><input id="cap" name="cap" required inputmode="numeric" autocomplete="postal-code" /></div>
+            <div class="field"><label for="citta">Città <span class="req">*</span></label><input id="citta" name="citta" required autocomplete="address-level2" /></div>
+            <div class="field"><label for="provincia">Provincia <span class="req">*</span></label><input id="provincia" name="provincia" required /></div>
+            <div class="field"><label for="stato">Stato <span class="req">*</span></label><input id="stato" name="stato" required autocomplete="country-name" /></div>
+            <div class="field"><label for="telefono">Telefono <span class="req">*</span></label><input id="telefono" name="telefono" type="tel" required autocomplete="tel" /></div>
+            <div class="field full"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+            <div class="field full"><label for="messaggio">Messaggio</label><textarea id="messaggio" name="messaggio"></textarea></div>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="privacy"><input type="checkbox" name="privacy" required /> <span>Dichiaro di aver preso visione dell'<a href="/privacy">Informativa Privacy</a> <span class="req">*</span></span></label>
+            <p class="form-note">* Compila tutti i campi obbligatori</p>
+            <button class="btn btn-solid submit" type="submit">Invia il messaggio</button>
+            <p class="form-ok" role="status" hidden style="grid-column:1/-1;color:var(--color-steel)">Grazie! La tua richiesta è stata registrata. Ti ricontatteremo a breve.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLFormElement>('.js-form').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) { form.reportValidity(); return; }
+        const ok = form.querySelector<HTMLElement>('.form-ok');
+        form.querySelectorAll('input,select,textarea,button').forEach((el) => ((el as HTMLInputElement).disabled = true));
+        if (ok) ok.hidden = false;
+      });
+    });
+  </script>
+</BaseLayout>

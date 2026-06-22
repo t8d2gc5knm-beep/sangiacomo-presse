@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import CrossSell from '../components/product/CrossSell.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { Image } from 'astro:assets';
+import { stockPresses } from '../data/presses';
+import t75dm from '../assets/magazzino/t75-dm.jpg';
+
+const contactHref = '/richiedi-informazioni-sangiacomo-presse';
+
+// foto: prodotti collo di cigno (riuso ciclico) + foto reale per il doppio montante
+const productPhotos = Object.entries(
+  import.meta.glob('../assets/collo-cigno/product/*.jpg', { eager: true, import: 'default' })
+)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, s]) => s as ImageMetadata);
+
+const photoFor = (i: number, family: string) =>
+  family === 'doppio-montante' ? t75dm : productPhotos[i % productPhotos.length];
+---
+<BaseLayout
+  title="Presse a collo di cigno e doppio montante a magazzino | Sangiacomo Presse"
+  description="Una selezione di presse a collo di cigno e a doppio montante pronte e disponibili a magazzino, con specifiche tecniche e consegna rapida."
+  path="/presse-collo-cigno-doppio-montante-magazzino"
+>
+  <PageHero
+    eyebrow="Presse a magazzino"
+    title='Presse a collo di cigno e a doppio montante <span class="red">disponibili a magazzino</span>'
+    intro="Una vasta selezione di presse pronte e disponibili alla consegna. Richiedi informazioni sul modello che ti interessa."
+  />
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="stock-grid">
+        {stockPresses.map((p, i) => (
+          <article class="stock-card">
+            <div class="stock-photo">
+              <Image src={photoFor(i, p.family)} alt={`Pressa ${p.model} disponibile a magazzino`} width={460} loading="lazy" />
+            </div>
+            <span class="tag">{p.family === 'doppio-montante' ? 'Doppio montante' : 'Collo di cigno'} · Disponibile</span>
+            <h3>{p.model}</h3>
+            <ul>
+              {p.specs.map((s) => <li>{s}</li>)}
+            </ul>
+            <a class="btn btn-solid cta" href={contactHref}>Richiedi informazioni <Icon name="arrow-right" /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CrossSell exclude="/presse-collo-cigno-doppio-montante-magazzino" />
+  <CtaBand />
+</BaseLayout>

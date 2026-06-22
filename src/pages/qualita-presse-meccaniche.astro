@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const features = [
+  { id: 'strutture', title: 'Robuste strutture', text: 'Strutture monolitiche con trattamento di distensione, progettate e sottoposte ad analisi elementi finiti (FEM) per garantire una deformazione estremamente contenuta a pieno tonnellaggio e il miglior risultato in termini di smorzamento di vibrazioni e di rumore. Una gamma di macchine CNC ad alta precisione, affidata ai nostri operatori qualificati ed esperti, garantisce una produzione a regola d’arte. Nessun riempitivo viene utilizzato: 100% acciaio con il corretto dimensionamento.' },
+  { id: 'integrazione', title: 'Facili da integrare', text: 'Estremamente versatili, adatte a lavorazioni di ripresa e facilmente integrabili con asservimenti ausiliari (linee di alimentazione, unità transfer, co-bot, manipolatori, …) grazie a predisposizioni meccaniche ed elettriche disponibili su tutti i modelli.' },
+  { id: 'software', title: 'Software chiaro ed intuitivo', text: 'Flessibile, modulare e prestazionale. Creato per soddisfare le necessità di svariate tipologie produttive, il software Sangiacomo permette di monitorare tutti gli aspetti del processo di stampaggio. Particolare attenzione viene data al display touch-screen di facile utilizzo, chiaro, affidabile ed intuitivo per soddisfare le esigenze di ogni utente, sia per operatori qualificati, sia per principianti.' },
+  { id: 'alberi', title: 'Alberi forgiati e corsa regolabile', text: 'Tutti gli alberi eccentrici Sangiacomo sono forgiati: la forgiatura favorisce l’affinamento dei grani ed il loro allineamento al profilo dell’albero. L’affinamento dei grani innalza le proprietà meccaniche dell’acciaio (tenacità e resistenza) mentre l’allungamento dei grani conferisce all’albero un ulteriore incremento di resistenza. Queste caratteristiche non possono essere ottenute da un albero non forgiato o da soluzioni con ingranaggi eccentrici. Un’ampia gamma di corse permette molteplici produzioni riducendo le velocità di impatto, con conseguente riduzione di vibrazioni e rumorosità.' },
+  { id: 'precisione', title: 'Precisione nella guida della mazza', text: 'Per ottenere una produzione qualitativa ed un’usura contenuta nello stampo, la pressa deve avere un sistema di guida preciso e ben regolabile. Avere 6 o 8 lunghe guide sulla pressa, come da standard Sangiacomo, consente di eseguire produzioni con tolleranze più precise, riducendo la manutenzione degli stampi e ottenendo un prodotto finale di qualità superiore.' },
+];
+
+const isoDocs = [
+  { title: 'ISO 14001 — Sistema di gestione ambientale', text: 'Conferma l’impegno nella tutela dell’ambiente: monitoraggio e riduzione dell’impatto, uso responsabile delle risorse, conformità normativa e miglioramento continuo delle performance ambientali.', cta: 'Certificazione ISO 14001', pdf: '/pdf/UNI-EN-ISO-14001-2015-san-giacomo-presse.pdf' },
+  { title: 'ISO 45001 — Salute e sicurezza sul lavoro', text: 'Attesta l’impegno nella tutela delle persone: prevenzione di rischi e infortuni, ambienti di lavoro sicuri, cultura aziendale orientata alla sicurezza e miglioramento continuo delle condizioni operative.', cta: 'Certificazione ISO 45001', pdf: '/pdf/UNI-EN-ISO-45001-2023-san-giacomo-presse.pdf' },
+];
+
+const governance = [
+  { cta: 'Parte generale (Modello 231)', pdf: '/pdf/parte-generale-san-giacomo-presse.pdf' },
+  { cta: 'Statuto Organismo di Vigilanza', pdf: '/pdf/statuto-organismo-di-vigilanza-san-giacomo-presse.pdf' },
+  { cta: 'Codice Etico e di Comportamento', pdf: '/pdf/codice-etico-e-di-comportamento-san-giacomo-presse.pdf' },
+  { cta: 'Politica tutela salute e sicurezza', pdf: '/pdf/politica-tutela-salute-sicurezza-san-giacomo-presse.pdf' },
+  { cta: 'Politica ambientale', pdf: '/pdf/politica-ambientale-san-giacomo-presse.pdf' },
+];
+---
+<BaseLayout
+  title="Qualità — Perché scegliere le presse Sangiacomo | Sangiacomo Presse"
+  description="Strutture monolitiche FEM, alberi forgiati, guida precisa della mazza, software Industria 4.0 e certificazioni ISO 14001/45001: le scelte costruttive che rendono affidabili le presse Sangiacomo."
+  path="/qualita-presse-meccaniche"
+>
+  <PageHero
+    eyebrow="Qualità"
+    title='Perché scegliere le <span class="red">presse Sangiacomo?</span>'
+    intro="Ogni pressa nasce da scelte costruttive precise, pensate per la qualità del pezzo e la vita della macchina."
+  >
+    <nav class="anchors" slot="extra" aria-label="Caratteristiche e vantaggi">
+      {features.map((f) => <a href={`#${f.id}`}>{f.title}</a>)}
+    </nav>
+  </PageHero>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="vblocks">
+        {features.map((f) => (
+          <article class="vblock" id={f.id}>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="certificazioni" style="padding-top:0">
+    <div class="container">
+      <div class="s-head">
+        <span class="eyebrow">Certificazioni & compliance</span>
+        <h2>Standard internazionali per <span class="red">sostenibilità e sicurezza</span></h2>
+        <p>Sangiacomo adotta standard internazionali per garantire sostenibilità, sicurezza e affidabilità operativa.</p>
+      </div>
+
+      <div class="xcards" style="grid-template-columns:repeat(2,1fr)">
+        {isoDocs.map((d) => (
+          <article class="card">
+            <div class="qi" style="display:inline-flex;padding:10px;border-radius:9px;background:rgba(217,0,13,.1);border:1px solid rgba(217,0,13,.25);color:var(--color-red);margin-bottom:16px"><Icon name="check" /></div>
+            <h3 class="sm">{d.title}</h3>
+            <p>{d.text}</p>
+            <a class="btn btn-ghost" href={d.pdf} style="margin-top:18px" download><Icon name="download" /> {d.cta}</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 class="sm">Sistema di gestione e compliance</h3>
+        <p>Oltre alle certificazioni, Sangiacomo adotta un sistema strutturato di governance aziendale: Modello Organizzativo conforme al D.Lgs. 231/01, Codice Etico basato su responsabilità, trasparenza e correttezza, e un Organismo di Vigilanza indipendente.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+          {governance.map((g) => (
+            <a class="btn btn-ghost" href={g.pdf} download><Icon name="download" /> {g.cta}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import Icon from '../ui/Icon.astro';
+import { company, nav } from '../../data/site';
+
+const year = 2026;
+---
+<footer class="site-footer" id="contatti">
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="brand" href="/" aria-label="Sangiacomo Presse — home">
+          <img src="/logo-sangiacomo.svg" alt="Sangiacomo Presse" width="176" height="40" />
+        </a>
+        <p>Presse meccaniche eccentriche a collo di cigno e a doppio montante per la deformazione e lo stampaggio della lamiera. Tecnologia italiana dal cuore del nord-est.</p>
+        <div class="social">
+          <a href={company.social.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" /></a>
+          <a href={company.social.instagram} aria-label="Instagram" target="_blank" rel="noopener"><Icon name="instagram" /></a>
+          <a href={company.social.facebook} aria-label="Facebook" target="_blank" rel="noopener"><Icon name="facebook" /></a>
+          <a href={company.social.youtube} aria-label="YouTube" target="_blank" rel="noopener"><Icon name="youtube" /></a>
+        </div>
+      </div>
+
+      <div class="f-col">
+        <h5>Prodotti</h5>
+        <ul>
+          {nav.products.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h5>Azienda</h5>
+        <ul>
+          {nav.company.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="f-col f-contact">
+        <h5>Contatti</h5>
+        <p>
+          <strong style="color:#fff">{company.legalNameUpper}</strong><br />
+          {company.address.street}<br />{company.address.city} — {company.address.country}<br />
+          P.IVA {company.vat}
+        </p>
+        <p style="margin-top:14px">
+          <a href={`mailto:${company.email.info}`}>{company.email.info}</a><br />
+          <a href={`mailto:${company.email.export}`}>{company.email.export}</a><br />
+          <span class="mono">{company.phone.main}</span><br />
+          <span class="mono">Service: {company.phone.service}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="f-bottom">
+      <p>&copy; {year} Sangiacomo Presse S.p.A. — Tutti i diritti riservati</p>
+      <div class="links">
+        <a href="/privacy">Privacy</a>
+        <a href="/privacy">Cookie</a>
+        <a href="/privacy">Note legali</a>
+      </div>
+    </div>
+  </div>
+</footer>

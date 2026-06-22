@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { glossary, glossaryLetters } from '../data/glossary';
+
+// raggruppa per lettera iniziale
+const groups = glossaryLetters.map((letter) => ({
+  letter,
+  terms: glossary.filter((g) => g.term[0].toUpperCase() === letter),
+}));
+---
+<BaseLayout
+  title="Glossario tecnico delle presse meccaniche | Sangiacomo Presse"
+  description="Glossario tecnico con oltre 130 termini del mondo delle presse meccaniche eccentriche e dello stampaggio della lamiera: dall'albero eccentrico al volano."
+  path="/glossario"
+>
+  <PageHero
+    eyebrow="Glossario"
+    title='Il linguaggio dello <span class="red">stampaggio</span>'
+    intro="Oltre 130 termini tecnici del mondo delle presse meccaniche e della deformazione della lamiera."
+  />
+
+  <section class="section" style="padding-top:30px">
+    <div class="container">
+      <div class="gloss-search">
+        <label for="gloss-q" class="eyebrow" style="display:block;margin-bottom:8px">Cerca un termine</label>
+        <input id="gloss-q" type="search" placeholder="Es. albero eccentrico, imbutitura, volano…" autocomplete="off" />
+      </div>
+
+      <nav class="az-nav" aria-label="Navigazione alfabetica">
+        {glossaryLetters.map((l) => <a href={`#lettera-${l}`} data-letter={l}>{l}</a>)}
+      </nav>
+
+      <div id="gloss-results">
+        {groups.map((g) => (
+          <div class="gloss-group" id={`lettera-${g.letter}`} data-group={g.letter}>
+            <div class="letter">{g.letter}</div>
+            <div class="gloss-list">
+              {g.terms.map((t) => (
+                <div class="gloss-term" data-term={t.term.toLowerCase()}>
+                  <div class="t">{t.term}</div>
+                  {t.definition && <div class="d">{t.definition}</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="form-note" style="margin-top:24px">Le definizioni complete dei termini saranno pubblicate a breve.</p>
+    </div>
+  </section>
+
+  <script>
+    const q = document.getElementById('gloss-q') as HTMLInputElement | null;
+    const groups = [...document.querySelectorAll<HTMLElement>('.gloss-group')];
+    q?.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase();
+      groups.forEach((group) => {
+        let visible = 0;
+        group.querySelectorAll<HTMLElement>('.gloss-term').forEach((term) => {
+          const match = !v || (term.dataset.term || '').includes(v);
+          term.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        group.style.display = visible ? '' : 'none';
+      });
+    });
+  </script>
+</BaseLayout>

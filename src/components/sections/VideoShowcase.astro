@@ -1,0 +1,88 @@
+---
+interface Props {
+  src?: string;
+  poster?: string;
+}
+const { src = '/video/home2026.mp4', poster = '/video/poster.jpg' } = Astro.props;
+---
+<section class="section video-section">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow">In produzione</span>
+      <h2>Le presse Sangiacomo <span class="red">al lavoro</span></h2>
+      <p>Acciaio, precisione e tecnologia italiana. Guarda le nostre presse meccaniche in azione.</p>
+    </div>
+
+    <div class="video-frame">
+      <video
+        class="showcase-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={poster}
+        aria-label="Presse meccaniche Sangiacomo in produzione"
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      <div class="video-overlay" aria-hidden="true"></div>
+      <span class="video-cap">Sangiacomo · presse in produzione</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .video-frame{
+    position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden;
+    border:1px solid var(--color-line); background:#000;
+    box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 70px rgba(217,0,13,.12);
+  }
+  .showcase-video{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:brightness(.9) contrast(1.05) saturate(.95);
+  }
+  /* overlay: vignettatura scura + lieve tinta rossa in basso → fonde col fondo */
+  .video-overlay{
+    position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      radial-gradient(120% 85% at 50% 45%, transparent 52%, rgba(10,10,11,.55) 100%),
+      linear-gradient(0deg, rgba(10,10,11,.55), transparent 42%),
+      linear-gradient(180deg, rgba(10,10,11,.30), transparent 22%),
+      linear-gradient(180deg, transparent 72%, rgba(217,0,13,.10));
+  }
+  /* bordo interno morbido sopra al video */
+  .video-frame::after{
+    content:""; position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:18px;
+    box-shadow:inset 0 0 120px rgba(0,0,0,.45);
+  }
+  .video-cap{
+    position:absolute; left:18px; bottom:16px; z-index:4;
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; color:var(--color-zinc-300);
+    background:rgba(10,10,11,.5); border:1px solid var(--color-line); border-radius:999px;
+    padding:6px 12px; backdrop-filter:blur(6px);
+  }
+  @media (max-width:560px){
+    .video-cap{ font-size:.66rem; left:12px; bottom:12px; }
+  }
+</style>
+
+<script>
+  const frame = document.querySelector<HTMLElement>('.video-frame');
+  const video = frame?.querySelector<HTMLVideoElement>('.showcase-video');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (frame && video && !reduce) {
+    // riproduce solo quando entra in viewport (perf: preload="none" → scarica all'avvio)
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }
+      }, { threshold: 0.25 });
+      io.observe(frame);
+    } else {
+      video.play().catch(() => {});
+    }
+  }
+</script>

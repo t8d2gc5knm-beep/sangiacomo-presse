@@ -1,0 +1,22 @@
+---
+import { fairs } from '../../data/site';
+---
+<section class="section" id="fiere">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow">Dove incontrarci</span>
+      <h2>Visita i nostri <span class="red">stand</span></h2>
+      <p>I prossimi eventi in cui incontrare il team Sangiacomo.</p>
+    </div>
+    <div class="fairs">
+      {fairs.map((f) => (
+        <div class="fair">
+          <div class="date">{f.date}</div>
+          <h4>{f.name}</h4>
+          <div class="place">{f.place}</div>
+          <div class="stand">{f.stand}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import StatBand from '../components/sections/StatBand.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const values = [
+  { id: 'know-how', title: 'Know-how specifico nello stampaggio della lamiera', text: 'Da oltre 65 anni siamo fornitori per aziende leader nei più svariati settori produttivi e per costruttori di impianti; abbiamo accumulato esperienza e consapevolezza inerenti alle complessità dei vari ambiti produttivi. Grazie alla conoscenza delle peculiarità tecnologiche di ogni settore e/o categoria produttiva, siamo in grado di fornire soluzioni efficienti e performanti.' },
+  { id: 'produzione-interna', title: '100% Produzione Interna', text: 'Guardando sempre a standard qualitativi elevati, la produzione interna ci consente di innalzare la qualità delle nostre produzioni rispondendo anche in modo più veloce alle richieste del mercato. Questo ci permette di offrire in modo flessibile macchine affidabili e di alto livello, con possibilità di adeguare le produzioni alle soluzioni più innovative.' },
+  { id: 'innovazione', title: 'Innovazione: chiave per la competitività', text: 'Siamo un’azienda in costante movimento. Ottimizziamo continuamente i nostri prodotti e i nostri processi produttivi con l’obiettivo di rimanere un partner moderno, dinamico e con valore aggiunto. In Sangiacomo cerchiamo anche di determinare gli standard di mercato concentrando la nostra attenzione nella ricerca di nuove soluzioni per aiutare i nostri clienti ad essere più competitivi nel mercato globale.' },
+  { id: 'sostenibilita', title: 'Sostenibilità ambientale', text: 'In Sangiacomo, siamo grandi sostenitori della responsabilità sociale ed ambientale; sostenibilità ed equilibrio sono concetti chiave. In qualità di costruttori è per noi essenziale prenderci cura della sicurezza e del benessere dei nostri lavoratori e degli operatori che utilizzano le nostre presse, sfruttando al massimo le nuove tecnologie per garantire condizioni di lavoro sicure, ridurre il consumo energetico e lo spreco di lubrificanti, contenere l’impatto ambientale.' },
+  { id: 'assistenza', title: 'Servizio di assistenza', text: 'Consapevoli di quanto le nostre macchine siano centrali per il processo produttivo dei nostri clienti, i nostri tecnici sono sempre pronti a dare supporto tecnico specializzato.' },
+];
+
+const stats = [
+  { n: '65+', l: 'Anni di esperienza' },
+  { n: '17.000', l: 'Presse prodotte' },
+  { n: '52', l: 'Modelli standard + personalizzate' },
+];
+---
+<BaseLayout
+  title="Azienda — Produzione presse meccaniche eccentriche | Sangiacomo Presse"
+  description="Da oltre 65 anni Sangiacomo Presse produce presse meccaniche eccentriche a collo di cigno e a doppio montante, con produzione 100% interna nel nord-est d'Italia."
+  path="/presse-meccaniche-eccentriche"
+>
+  <PageHero
+    eyebrow="Azienda"
+    title='Produzione presse meccaniche eccentriche a collo di cigno e a <span class="red">doppio montante</span>'
+    intro="La fiducia è il valore più importante nel mondo del business: va costruita e coltivata nel tempo. Da oltre 65 anni offriamo presse meccaniche standard e personalizzate per le applicazioni più esigenti, con produzione totalmente interna e assistenza in tutto il mondo."
+  >
+    <nav class="anchors" slot="extra" aria-label="I nostri valori">
+      {values.map((v) => <a href={`#${v.id}`}>{v.title.split(':')[0]}</a>)}
+    </nav>
+  </PageHero>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="vblocks">
+        {values.map((v) => (
+          <article class="vblock" id={v.id}>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <StatBand stats={stats} />
+
+  <CtaBand />
+</BaseLayout>

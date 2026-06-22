@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import SEO from '../components/seo/SEO.astro';
+import AtmosphereBG from '../components/layout/AtmosphereBG.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  lang?: string;
+}
+const { title, description, path, ogImage, lang = 'it' } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0B" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preload font critici (above the fold) -->
+    <link rel="preload" href="/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <SEO title={title} description={description} path={path} ogImage={ogImage} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Vai al contenuto</a>
+
+    <AtmosphereBG />
+    <Navbar />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <style is:global>
+      .skip-link{
+        position:fixed; top:8px; left:8px; z-index:100; transform:translateY(-200%);
+        background:var(--color-red); color:#fff; padding:10px 16px; border-radius:8px;
+        font-weight:600; transition:transform .2s;
+      }
+      .skip-link:focus{ transform:translateY(0); }
+      /* Lenis (smooth scroll) */
+      html.lenis, html.lenis body{ height:auto; }
+      .lenis.lenis-smooth{ scroll-behavior:auto !important; }
+      .lenis.lenis-smooth [data-lenis-prevent]{ overscroll-behavior:contain; }
+      .lenis.lenis-stopped{ overflow:hidden; }
+    </style>
+
+    <script>
+      import Lenis from 'lenis';
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // anchor smooth-scroll via Lenis
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const id = a.getAttribute('href');
+            if (!id || id === '#') return;
+            const target = document.querySelector(id);
+            if (target) {
+              e.preventDefault();
+              lenis.scrollTo(target as HTMLElement, { offset: -90 });
+            }
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

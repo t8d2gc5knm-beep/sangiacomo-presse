@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import tranciatura from '../../assets/lavorazioni/tranciatura.jpg';
+import stampaggio from '../../assets/lavorazioni/stampaggio.jpg';
+import imbutitura from '../../assets/lavorazioni/imbutitura.jpg';
+import piegatura from '../../assets/lavorazioni/piegatura.jpg';
+import industria from '../../assets/lavorazioni/industria-40.jpg';
+
+const items = [
+  { name: 'Tranciatura', img: tranciatura },
+  { name: 'Stampaggio', img: stampaggio },
+  { name: 'Imbutitura', img: imbutitura },
+  { name: 'Piegatura', img: piegatura },
+  { name: 'Industria 4.0', img: industria },
+];
+---
+<section class="section lav-section">
+  <div class="container">
+    <div class="s-head" style="text-align:left;margin-left:0;margin-bottom:36px">
+      <span class="eyebrow">Lavorazioni</span>
+      <h2>Cosa puoi <span class="red">produrre</span></h2>
+    </div>
+
+    <div class="lav-grid">
+      {items.map((it) => (
+        <article class="lav-card">
+          <Image class="lav-img" src={it.img} alt={`Lavorazione di ${it.name} con presse Sangiacomo`} width={520} loading="lazy" />
+          <div class="lav-shade" aria-hidden="true"></div>
+          <div class="lav-label"><span class="pip"></span>{it.name}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

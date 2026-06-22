@@ -1,0 +1,37 @@
+---
+import Icon from '../ui/Icon.astro';
+import { nav } from '../../data/site';
+
+interface Props {
+  // slug della pagina corrente, per escluderla dalle 3 card
+  exclude?: string;
+}
+const { exclude } = Astro.props;
+
+const all = [
+  { ...nav.products[0], desc: 'Alla volata e a ritardo, da 10 a 450 tonnellate.' },
+  { ...nav.products[1], desc: 'Servo, Link Lever, doppio ritardo e alta velocità.' },
+  { ...nav.products[2], desc: 'Linee di stampaggio chiavi in mano.' },
+  { ...nav.products[3], desc: 'Macchine pronte e disponibili a magazzino.' },
+];
+const cards = all.filter((c) => c.href !== exclude).slice(0, 3);
+---
+<section class="section">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow">Continua a esplorare</span>
+      <h2>Non è quello che <span class="red">stai cercando?</span></h2>
+      <p>Forte dell'esperienza di oltre 17.000 macchine prodotte, Sangiacomo offre una gamma completa di soluzioni per ogni applicazione di stampaggio.</p>
+    </div>
+    <div class="xcards">
+      {cards.map((c) => (
+        <a class="card" href={c.href}>
+          <h3 class="sm">{c.label}</h3>
+          <p>{c.desc}</p>
+          <span class="more">Scopri <Icon name="arrow-right" /></span>
+          <div class="glow" style="background:radial-gradient(circle at top right,var(--color-red),transparent 70%);"></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+---
+import Icon from '../ui/Icon.astro';
+import { Image } from 'astro:assets';
+import pressLine from '../../assets/hero/press-line.jpg';
+
+// SpecTicker — dati reali (content-extraction §3.1 / §3.5). Elemento firma.
+const ticker = [
+  { model: 'T10 CE', power: '100 kN', spm: '190 c/min' },
+  { model: 'T50 CE', power: '500 kN', spm: '140 c/min' },
+  { model: 'T75 CE', power: '750 kN', spm: '120 c/min' },
+  { model: 'T130 RCE', power: '1300 kN', spm: '55 c/min' },
+  { model: 'T250 RCE', power: '2500 kN', spm: '42 c/min' },
+  { model: 'T450 RCE', power: '4500 kN', spm: '34 c/min' },
+  { model: 'DM-SBV', power: 'fino a 5000 kN', spm: '400 c/min' },
+];
+---
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <Image class="hero-img" src={pressLine} alt="" width={1920} loading="eager" fetchpriority="high" />
+  </div>
+
+  <div class="badge">
+    <span class="dot"></span>
+    Ci vediamo a EUROBLECH 2026 · Hannover · Hall 27 — Stand E135
+    <Icon name="arrow-right" class="badge-arrow" />
+  </div>
+
+  <h1>
+    Presse meccaniche,
+    <span class="accent">tecnologia italiana
+      <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 50 11 100 5" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>
+    </span>
+  </h1>
+
+  <p class="sub">Da oltre 65 anni progettiamo e produciamo presse meccaniche eccentriche a collo di cigno e a doppio montante — standard e personalizzate. 17.000 macchine prodotte, produzione 100% interna, vendita e assistenza in tutto il mondo.</p>
+
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="/richiedi-informazioni-sangiacomo-presse">
+      <span class="fill"></span>
+      <span class="t">Richiedi informazioni <Icon name="arrow-right" /></span>
+    </a>
+    <a class="btn btn-ghost" href="/catalogo"><Icon name="download" /> Scarica il catalogo</a>
+  </div>
+
+  <!-- Signature: machine-readout ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      {[...ticker, ...ticker].map((t) => (
+        <span><b>{t.model}</b> — <i>{t.power}</i> — {t.spm}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .badge :global(.badge-arrow){ width:13px; height:13px; color:var(--color-red); stroke-width:2.2; }
+
+  /* sfondo dinamico hero: foto linea presse con Ken Burns + overlay scuro/rosso */
+  .hero{ position:relative; }
+  .hero-bg{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+  .hero-bg :global(img.hero-img){
+    width:100%; height:100%; object-fit:cover; transform-origin:center;
+    transform:scale(1.06);
+    filter:brightness(.42) contrast(1.06) saturate(.85);
+    animation:hero-kb 28s ease-in-out infinite alternate;
+  }
+  .hero-bg::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(125% 90% at 50% 28%, rgba(217,0,13,.12), transparent 55%),
+      linear-gradient(180deg, rgba(10,10,11,.80) 0%, rgba(10,10,11,.50) 38%, rgba(10,10,11,.78) 72%, var(--color-black) 100%);
+  }
+  @keyframes hero-kb{
+    0%   { transform:scale(1.06) translate(0,0); }
+    100% { transform:scale(1.16) translate(-2%,-1.6%); }
+  }
+  /* contenuto sopra allo sfondo */
+  .hero > .badge, .hero > h1, .hero > p, .hero > .hero-cta, .hero > .ticker{ position:relative; z-index:1; }
+</style>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import { Image } from 'astro:assets';
+import { news } from '../data/news';
+import { newsImages } from '../utils/newsImages';
+
+export function getStaticPaths() {
+  return news.map((a) => ({ params: { article: a.slug }, props: { article: a } }));
+}
+
+const { article } = Astro.props;
+---
+<BaseLayout
+  title={`${article.title} | News — Sangiacomo Presse`}
+  description={article.excerpt}
+  path={`/${article.slug}`}
+>
+  <PageHero eyebrow="News" title={article.title} />
+
+  <section class="section" style="padding-top:30px">
+    <div class="container">
+      {article.imageStem && newsImages[article.imageStem] && (
+        <div class="article-cover">
+          <Image src={newsImages[article.imageStem]} alt={article.imageAlt ?? article.title} width={1100} loading="eager" />
+        </div>
+      )}
+      <article class="prose">
+        {article.body.map((p) => <p>{p}</p>)}
+      </article>
+      <a class="btn btn-ghost" href="/allnews" style="margin-top:24px"><Icon name="arrow-right" /> Torna alle news</a>
+    </div>
+  </section>
+</BaseLayout>

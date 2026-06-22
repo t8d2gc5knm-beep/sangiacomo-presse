@@ -1,0 +1,11 @@
+---
+const apps = ['Tranciatura', 'Stampaggio', 'Imbutitura', 'Piegatura', 'Industria 4.0'];
+---
+<section class="apps">
+  <div class="container">
+    <div class="row">
+      <span class="lbl">Lavorazioni</span>
+      {apps.map((a) => <span class="chip"><span class="pip"></span>{a}</span>)}
+    </div>
+  </div>
+</section>

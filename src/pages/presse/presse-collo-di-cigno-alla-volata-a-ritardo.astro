@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import PressSpecTable from '../../components/product/PressSpecTable.astro';
+import CrossSell from '../../components/product/CrossSell.astro';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import Gallery from '../../components/product/Gallery.astro';
+import { collodicignoVolata, collodicignoRitardo } from '../../data/presses';
+import { toGallery } from '../../utils/gallery';
+
+const productImgs = toGallery(
+  import.meta.glob('../../assets/collo-cigno/product/*.jpg', { eager: true, import: 'default' }),
+  'Pressa a collo di cigno Sangiacomo — vista'
+);
+const appImgs = toGallery(
+  import.meta.glob('../../assets/collo-cigno/applicazioni/*.jpg', { eager: true, import: 'default' }),
+  'Applicazione di stampaggio con pressa a collo di cigno Sangiacomo —'
+);
+
+const features = [
+  'Set-up automatico pressa: programmi stampo facili da creare e gestire per migliorare la produttività e ridurre gli errori di attrezzaggio',
+  'Stato macchina ed efficienza produttiva in tempo reale sempre a portata di mano grazie alla tecnologia Industria 4.0',
+  'Sicure, comode e convenienti; diverse soluzioni di protezione piano per adattarsi al meglio ad ogni applicazione, processo ed ergonomia',
+  'L’efficienza operativa inizia con un cambio rapido e sicuro degli stampi',
+  'Meccanica o idraulica, manuale o motorizzata, inclinazione fino a 50°',
+  'Soluzioni speciali personalizzate per soddisfare ogni esigenza produttiva',
+];
+---
+<BaseLayout
+  title="Presse a collo di cigno: alla volata e a ritardo | Sangiacomo Presse"
+  description="Presse meccaniche a collo di cigno da 10 a 450 tonnellate, con cinematismo alla volata e a ritardo. Dati tecnici completi: potenza, velocità, corsa, dimensioni piano."
+  path="/presse/presse-collo-di-cigno-alla-volata-a-ritardo"
+>
+  <PageHero
+    eyebrow="Presse a collo di cigno"
+    title='Presse a collo di cigno: <span class="red">alla volata e a ritardo</span>'
+  />
+
+  <section class="section" style="padding-top:30px">
+    <div class="container">
+      <div class="prose">
+        <h3 class="claim">L'affidabilità è blu</h3>
+        <p>La gamma di presse meccaniche a collo di cigno si divide in presse eccentriche con cinematismo <strong>alla volata da 10 a 75 Ton</strong> e <strong>a ritardo da 50 a 450 Ton</strong>.</p>
+        <p>Le presse a collo di cigno alla volata, non avendo riduzioni intermedie tra albero motore ed albero eccentrico, consentono velocità di produzione più elevate. Le presse a collo di cigno a ritardo, grazie ad una riduzione ad ingranaggi a dentatura elicoidale tra albero di rinvio ed albero eccentrico, consentono una produzione ad elevato tonnellaggio a velocità nominali ridotte. Adatte per tranciatura, stampaggio, ma anche a lavorazioni che richiedono velocità basse di produzione come piegatura e imbutitura.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="s-head" style="text-align:left;margin-left:0">
+        <span class="eyebrow">La tua produzione, la nostra esperienza</span>
+      </div>
+      <ul class="feature-list">
+        {features.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container" style="display:grid;gap:48px">
+      <PressSpecTable title="Dati tecnici — Presse a collo di cigno alla volata" rows={collodicignoVolata} />
+      <PressSpecTable title="Dati tecnici — Presse a collo di cigno a ritardo" rows={collodicignoRitardo} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="s-head" style="text-align:left;margin-left:0">
+        <span class="eyebrow">Galleria prodotto</span>
+        <h2>Le nostre <span class="red">presse a collo di cigno</span></h2>
+      </div>
+      <Gallery images={productImgs} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="s-head" style="text-align:left;margin-left:0">
+        <span class="eyebrow">Applicazioni</span>
+        <h2>Presse <span class="red">al lavoro</span></h2>
+      </div>
+      <Gallery images={appImgs} />
+    </div>
+  </section>
+
+  <CrossSell exclude="/presse/presse-collo-di-cigno-alla-volata-a-ritardo" />
+  <CtaBand />
+</BaseLayout>

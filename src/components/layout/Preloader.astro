@@ -1,0 +1,213 @@
+---
+// Intro "press stamp": la mazza precipita, stampa (scintille + onda + scossa),
+// conia il logo, scorrono i tonnellaggi, poi risale rivelando il sito.
+// Una volta per sessione · rispetta prefers-reduced-motion.
+const sparks = Array.from({ length: 18 }, (_, i) => ({
+  a: i * (360 / 18) + (i % 2 ? 7 : -6),
+  d: 80 + (i % 4) * 46,
+  sd: (i % 6) * 0.018,
+  k: i % 3, // colore: 0 bianco, 1 rosso, 2 arancio
+}));
+const codes = ['T10 CE · 100 kN', 'T50 CE · 500 kN', 'T130 RCE · 1300 kN', 'T250 RCE · 2500 kN', 'T450 RCE · 4500 kN'];
+---
+<!-- gate sincrono (no flash al ritorno) -->
+<script is:inline>
+  (function () {
+    try {
+      var skip = sessionStorage.getItem('sg-intro') ||
+        (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      document.documentElement.classList.add(skip ? 'intro-skip' : 'intro-playing');
+      if (!skip) sessionStorage.setItem('sg-intro', '1');
+    } catch (e) {}
+  })();
+</script>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pl-bg"></div>
+  <div class="pl-stage">
+    <div class="pl-glow" aria-hidden="true"></div>
+    <div class="pl-ram"></div>
+    <div class="pl-anvil"></div>
+    <div class="pl-flash"></div>
+    <div class="pl-ring"></div>
+    <div class="pl-ring pl-ring2"></div>
+    <div class="pl-sparks">
+      {sparks.map((s) => (
+        <i style={`--a:${s.a}deg; --dist:${s.d}px; --sd:${s.sd}s`} data-k={s.k}></i>
+      ))}
+    </div>
+    <div class="pl-brand">
+      <img class="pl-logo" src="/logo-sangiacomo.svg" alt="" />
+      <span class="pl-rule"></span>
+      <div class="pl-ticker">{codes.join('   —   ')}</div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  html.intro-skip #preloader { display: none !important; }
+  html.intro-playing { overflow: hidden; }
+
+  /* avvio controllato: tutto fermo al frame 0 finché non si aggiunge .go
+     → evita che l'animazione "salti" se il caricamento blocca il thread */
+  #preloader, #preloader * { animation-play-state: paused !important; }
+  #preloader.go, #preloader.go * { animation-play-state: running !important; }
+
+  #preloader {
+    position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+    background: #0A0A0B;
+    animation: pl-reveal .5s cubic-bezier(.76,0,.24,1) 2.77s forwards;
+  }
+  .pl-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(820px 820px at 50% 52%, rgba(217,0,13,.14), transparent 60%),
+      linear-gradient(180deg, #170606, #0A0A0B 55%);
+  }
+  .pl-stage { position: absolute; inset: 0; animation: pl-shake .4s 1.05s both; }
+
+  /* bagliore che pulsa dietro al logo durante l'attesa (vita, non fermo-immagine) */
+  .pl-glow {
+    position: absolute; left: 50%; top: 50%; width: 560px; height: 320px; transform: translate(-50%,-50%);
+    pointer-events: none; z-index: 0; opacity: 0; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(217,0,13,.26), transparent 72%);
+    animation: pl-pulse 1.7s 1.47s ease-in-out infinite;
+  }
+
+  /* mazza d'acciaio che precipita */
+  .pl-ram {
+    position: absolute; left: 50%; top: 0; width: 64px; height: 50%; margin-left: -32px;
+    background: linear-gradient(180deg, #46474c 0%, #232327 35%, #0e0e10 100%);
+    border: 1px solid rgba(255,255,255,.14); border-top: none;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.4);
+    transform: translateY(-80vh); transform-origin: bottom center;
+    animation: pl-drop 1.45s cubic-bezier(.4,.1,.6,.4) .15s forwards;
+    z-index: 1;
+  }
+  .pl-ram::before { /* striscia luce sulla mazza */
+    content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0));
+  }
+  /* piano/incudine su cui batte */
+  .pl-anvil {
+    position: absolute; left: 50%; top: 50%; width: 320px; height: 14px; transform: translate(-50%,-2px);
+    background: linear-gradient(180deg, #303034, #131315);
+    border: 1px solid rgba(255,255,255,.08); border-radius: 3px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.6);
+    opacity: 0; animation: pl-fadein .3s .15s forwards;
+  }
+
+  /* flash all'impatto */
+  .pl-flash {
+    position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; transform: translate(-50%,-50%);
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,240,225,.9), rgba(217,0,13,.35) 35%, transparent 65%);
+    opacity: 0; animation: pl-flash .4s 1.05s both;
+  }
+  /* onde d'urto */
+  .pl-ring {
+    position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%,-50%) scale(0);
+    border: 2px solid rgba(217,0,13,.7); border-radius: 50%;
+    opacity: 0; animation: pl-ring .7s 1.05s ease-out both;
+  }
+  .pl-ring2 { border-color: rgba(255,255,255,.5); animation-delay: 1.17s; }
+
+  /* scintille */
+  .pl-sparks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .pl-sparks i {
+    position: absolute; left: 0; top: 0; width: 4px; height: 4px; margin: -2px; border-radius: 50%;
+    background: #fff; opacity: 0;
+    transform: rotate(var(--a)) translateX(0);
+    animation: pl-spark .7s calc(1.05s + var(--sd)) cubic-bezier(.2,.7,.3,1) both;
+  }
+  .pl-sparks i[data-k="1"] { background: #D9000D; box-shadow: 0 0 8px rgba(217,0,13,.8); }
+  .pl-sparks i[data-k="2"] { background: #ff9a5a; box-shadow: 0 0 8px rgba(255,140,80,.8); }
+  .pl-sparks i[data-k="0"] { box-shadow: 0 0 8px rgba(255,255,255,.7); }
+
+  /* logo coniato */
+  .pl-brand {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, 36px);
+    display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+  }
+  .pl-logo {
+    width: clamp(220px, 40vw, 340px); height: auto; display: block;
+    opacity: 0; transform: scale(1.45); filter: blur(7px);
+    animation: pl-stamp .4s 1.07s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+  .pl-rule {
+    width: 0; height: 2px; background: var(--color-red); box-shadow: 0 0 14px rgba(217,0,13,.7);
+    animation: pl-rule .35s 1.37s ease-out forwards;
+  }
+  .pl-ticker {
+    font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--color-zinc-400); opacity: 0; animation: pl-fadein .35s 1.57s forwards;
+  }
+
+  @keyframes pl-drop {
+    0%   { transform: translateY(-50vh) scaleY(1.28); }
+    62%  { transform: translateY(0) scaleY(1); }            /* impatto */
+    70%  { transform: translateY(0) scaleY(.82); }          /* schiacciamento */
+    82%  { transform: translateY(-5vh) scaleY(1.04); }      /* rimbalzo */
+    100% { transform: translateY(-3vh) scaleY(1); }
+  }
+  @keyframes pl-shake {
+    0%,100% { transform: translate(0,0); }
+    15% { transform: translate(-7px, 4px); }
+    30% { transform: translate(6px, -3px); }
+    45% { transform: translate(-4px, 3px); }
+    60% { transform: translate(3px, -2px); }
+    80% { transform: translate(-2px, 1px); }
+  }
+  @keyframes pl-flash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes pl-ring { 0% { transform: translate(-50%,-50%) scale(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(11); opacity: 0; } }
+  @keyframes pl-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1.2); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--dist)) scale(.2); } }
+  @keyframes pl-stamp { 0% { opacity: 0; transform: scale(1.45); filter: blur(7px); } 55% { opacity: 1; transform: scale(.93); filter: blur(0); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
+  @keyframes pl-rule { to { width: 180px; } }
+  @keyframes pl-fadein { to { opacity: 1; } }
+  @keyframes pl-pulse { 0%,100% { opacity: .12; transform: translate(-50%,-50%) scale(.94); } 50% { opacity: .34; transform: translate(-50%,-50%) scale(1.06); } }
+  @keyframes pl-reveal { to { transform: translateY(-110%); } }
+
+  @media (prefers-reduced-motion: reduce) { #preloader { display: none !important; } }
+</style>
+
+<script>
+  const pl = document.getElementById('preloader');
+  const html = document.documentElement;
+  if (pl && html.classList.contains('intro-playing')) {
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      html.classList.remove('intro-playing');
+      pl.remove();
+    };
+    pl.addEventListener('animationend', (e) => {
+      if ((e as AnimationEvent).animationName === 'pl-reveal') done();
+    });
+    // sicurezza assoluta: il preloader non resta mai bloccato (anche se .go non parte)
+    setTimeout(done, 7000);
+
+    // Avvio dell'animazione SOLO dopo il primo paint (e font pronti, max 350ms),
+    // così parte sempre da zero e non "salta" durante il caricamento.
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        pl.classList.add('go');
+        // fallback di sicurezza ANCORATO all'avvio reale (durata anim ~3.3s)
+        setTimeout(done, 4200);
+      }));
+    };
+    const fonts = (document as any).fonts;
+    if (fonts && fonts.ready) {
+      Promise.race([fonts.ready, new Promise((r) => setTimeout(r, 350))]).then(start);
+    } else {
+      start();
+    }
+    // garanzia: se qualcosa va storto, avvia comunque entro 600ms
+    setTimeout(start, 600);
+  } else if (pl) {
+    pl.remove();
+  }
+</script>

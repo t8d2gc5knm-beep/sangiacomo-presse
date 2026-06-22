@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import imgStrutture from '../../assets/qualita/strutture.jpg';
+import imgIntegrare from '../../assets/qualita/integrare.jpg';
+import imgSoftware from '../../assets/qualita/software.jpg';
+import imgAlberi from '../../assets/qualita/alberi.jpg';
+import imgGuida from '../../assets/qualita/guida.jpg';
+import imgAssistenza from '../../assets/qualita/assistenza.jpg';
+
+const items = [
+  { icon: 'shield', title: 'Robuste strutture', text: 'Strutture monolitiche con analisi FEM, 100% acciaio, nessun riempitivo. Deformazione minima a pieno tonnellaggio.', img: imgStrutture },
+  { icon: 'plug', title: 'Facili da integrare', text: 'Predisposizioni meccaniche ed elettriche su tutti i modelli per cobot, transfer e linee di alimentazione.', img: imgIntegrare },
+  { icon: 'screen', title: 'Software intuitivo', text: 'Display touch-screen chiaro e modulare. Stato macchina ed efficienza in tempo reale con tecnologia Industria 4.0.', img: imgSoftware },
+  { icon: 'pulse', title: 'Alberi forgiati', text: 'Tutti gli alberi eccentrici sono forgiati: grani affinati e allineati per maggiore tenacità e resistenza.', img: imgAlberi },
+  { icon: 'clock', title: 'Precisione guida mazza', text: '6 o 8 lunghe guide come standard: tolleranze più precise, minor usura degli stampi, pezzi di qualità superiore.', img: imgGuida },
+  { icon: 'star', title: 'Sostenibilità & assistenza', text: 'Riduzione di consumi e sprechi, sicurezza degli operatori, e supporto tecnico specializzato in tutto il mondo.', img: imgAssistenza },
+];
+---
+<section class="section" id="qualita">
+  <div class="container">
+    <div class="s-head">
+      <span class="eyebrow">Perché Sangiacomo</span>
+      <h2>Costruite per <span class="red">durare e produrre</span></h2>
+      <p>Ogni pressa nasce da scelte costruttive precise, pensate per la qualità del pezzo e la vita della macchina.</p>
+    </div>
+
+    <div class="qgrid">
+      {items.map((q) => (
+        <div class="q has-photo">
+          <div class="card-bg" aria-hidden="true">
+            <Image class="card-photo" src={q.img} alt="" width={520} loading="lazy" />
+          </div>
+          <div class="qi"><Icon name={q.icon} /></div>
+          <h4>{q.title}</h4>
+          <p>{q.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="iso">
+      <span class="badge-iso"><Icon name="check" /> ISO 14001 — Gestione ambientale</span>
+      <span class="badge-iso"><Icon name="check" /> ISO 45001 — Salute e sicurezza</span>
+      <span class="badge-iso"><Icon name="check" /> Modello 231/01 · Codice Etico</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import { fairs } from '../data/site';
+---
+<BaseLayout
+  title="Fiere — Visita i nostri stand | Sangiacomo Presse"
+  description="Scopri i prossimi eventi e le fiere in cui incontrare il team Sangiacomo Presse: Open House, Micronora, MSV ed EUROBLECH 2026."
+  path="/fiere"
+>
+  <PageHero
+    eyebrow="Dove incontrarci"
+    title='Visita i nostri <span class="red">stand</span>'
+    intro="Scopri i prossimi eventi in cui incontrarci."
+  />
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="fairs">
+        {fairs.map((f) => (
+          f.url ? (
+            <a class="fair" href={f.url} target="_blank" rel="noopener">
+              <div class="date">{f.date}</div>
+              <h4>{f.name}</h4>
+              <div class="place">{f.place}</div>
+              <div class="stand">{f.stand}</div>
+            </a>
+          ) : (
+            <div class="fair">
+              <div class="date">{f.date}</div>
+              <h4>{f.name}</h4>
+              <div class="place">{f.place}</div>
+              <div class="stand">{f.stand}</div>
+            </div>
+          )
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

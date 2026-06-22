@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+
+const lines = [
+  { icon: 'goose-neck', label: 'Presse a collo di cigno', href: '/presse/presse-collo-di-cigno-alla-volata-a-ritardo', desc: 'Alla volata (10–75 Ton) e a ritardo (50–450 Ton). Tranciatura, stampaggio, piegatura e imbutitura.', tag: '10–450 Ton', steel: false },
+  { icon: 'double-upright', label: 'Presse a doppio montante', href: '/presse/presse-a-doppio-montante', desc: 'Da 50 a 500 Ton. Servo a singola biella, Link Lever a doppia biella, doppio ritardo e alta velocità.', tag: '50–500 Ton', steel: true },
+  { icon: 'plant', label: 'Impianti completi', href: '/impianti-completi-stampaggio', desc: 'Linee di stampaggio chiavi in mano: presse, stampi, asservimenti e automazioni.', tag: 'Chiavi in mano', steel: false },
+  { icon: 'warehouse', label: 'Presse a magazzino', href: '/presse-collo-cigno-doppio-montante-magazzino', desc: 'Macchine a collo di cigno e doppio montante pronte e disponibili alla consegna.', tag: 'Pronta consegna', steel: false },
+  { icon: 'download', label: 'Catalogo', href: '/catalogo', desc: 'Scarica il catalogo completo Sangiacomo Presse con tutti i modelli e i dati tecnici.', tag: 'PDF', steel: false },
+];
+---
+<BaseLayout
+  title="Presse meccaniche eccentriche — la gamma | Sangiacomo Presse"
+  description="La gamma completa Sangiacomo: presse a collo di cigno alla volata e a ritardo, presse a doppio montante, impianti completi e presse a magazzino. Da 10 a 500 tonnellate."
+  path="/presse"
+>
+  <PageHero
+    eyebrow="La gamma"
+    title='Una pressa per ogni <span class="red">esigenza produttiva</span>'
+    intro="Da 10 a 500 tonnellate. Soluzioni standard e personalizzate, con produzione totalmente interna nel nord-est d'Italia."
+  />
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="bento">
+        {lines.map((l, i) => (
+          <a class={`card ${i === 0 ? 'card-lg' : i === 1 ? 'card-wide' : ''}`} href={l.href}>
+            <div class={`ico ${l.steel ? 'steel' : ''}`}><Icon name={l.icon} /></div>
+            <h3 class={i > 1 ? 'sm' : ''}>{l.label}</h3>
+            <p>{l.desc}</p>
+            <div class="spec-tags"><em>{l.tag}</em></div>
+            <span class="more">Scopri <Icon name="arrow-right" /></span>
+            <div class="glow" style={`background:radial-gradient(circle at top right,var(--color-${l.steel ? 'steel' : 'red'}),transparent 70%);`}></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
